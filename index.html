@@ -208,6 +208,13 @@ footer nav a:hover{color:var(--ink)}
 .social a:hover{border-color:#55555a}
 .social svg{width:19px;height:19px}
 .copy{width:100%;font-size:13px;color:var(--soft);padding-top:24px;border-top:1px solid var(--line)}
+/* ===== bloqueo del panel (versión pública) ===== */
+.lockbox{display:grid;gap:16px;text-align:left}
+.lockbox .fox{width:64px;height:auto;margin-bottom:4px}
+.lockbox .err{color:#ff7a66;font-size:14px;min-height:1.4em}
+.footlink{background:none;border:0;color:var(--soft);font:500 13px Inter,sans-serif;cursor:pointer;padding:8px 0;opacity:.7}
+.footlink:hover{opacity:1;color:var(--ink)}
+.side-tools{display:flex;flex-wrap:wrap;gap:6px}
 /* ===== Redfox Studio (panel privado) ===== */
 .app{position:fixed;inset:0;z-index:45;display:grid;grid-template-columns:244px minmax(0,1fr);background:#0b0b0c;padding-top:env(safe-area-inset-top,0px)}
 .app[hidden]{display:none}
@@ -574,7 +581,7 @@ body.lock{overflow:hidden}
         <a href="https://www.instagram.com/ronnyjesus96/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
         <a href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8.2 11.2c.9-.4 1.4-1.2 1.4-2.3C9.6 6.9 8.1 6 6.2 6H1v12h5.4c2 0 3.8-1 3.8-3.3 0-1.4-.7-2.5-2-2.9zM3.4 8h2.5c.9 0 1.5.4 1.5 1.3 0 1-.7 1.3-1.5 1.3H3.4zm2.7 8H3.4v-3.2h2.8c1.1 0 1.7.5 1.7 1.6 0 1.1-.8 1.6-1.8 1.6zM20.8 7.2h-5.6V6h5.6zm1.2 7.5c0-2.8-1.6-5.1-4.6-5.1-2.9 0-4.8 2.2-4.8 5 0 2.9 1.8 4.9 4.8 4.9 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.4 0-2.2-.8-2.2-2.3h6.7zm-6.7-1.1c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2z"/></svg></a>
       </div>
-      <p class="copy">© 2026 Redfox · Ronny, diseñador gráfico y multimedia. Todos los derechos reservados.</p>
+      <p class="copy"><button class="footlink" type="button" id="studiolink">Redfox Studio</button> · © 2026 Redfox · Ronny, diseñador gráfico y multimedia. Todos los derechos reservados.</p>
     </div>
   </div>
 </footer>
@@ -592,6 +599,8 @@ body.lock{overflow:hidden}
       <button type="button" data-v="sitio"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>Mi sitio</button>
     </nav>
     <div class="side-foot"><img class="av" src="ronny-avatar.jpg" alt="" width="38" height="38"><div><b>Ronny</b><span id="syncst">Guardado en tu cuenta</span></div></div>
+    <div class="side-tools"><button class="mini" type="button" id="bk-exp">Exportar copia</button><button class="mini" type="button" id="bk-imp">Importar copia</button></div>
+    <button class="btn ghost sm" type="button" id="lockbtn">Bloquear panel</button>
     <button class="btn ghost sm" type="button" id="appclose">Ver mi sitio</button>
   </aside>
   <main class="main" id="amain">
@@ -610,7 +619,7 @@ body.lock{overflow:hidden}
           <div class="pane"><div class="pane-h"><h3>Notas rápidas</h3><span id="nst"></span></div><label for="notes" class="sr">Notas rápidas</label><textarea id="notes" placeholder="Ideas, pendientes, datos de clientes…"></textarea></div>
         </div>
       </div>
-      <div class="pane"><div class="pane-h"><h3>Recomendaciones para tu sitio</h3><span id="recp"></span></div><ul class="recs" id="recs"></ul></div>
+      <div class="pane" hidden><div class="pane-h"><h3>Recomendaciones para tu sitio</h3><span id="recp"></span></div><ul class="recs" id="recs"></ul></div>
     </section>
 
     <section class="view" id="v-tablero" hidden>
@@ -710,6 +719,20 @@ body.lock{overflow:hidden}
   </form>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog id="lock" aria-labelledby="lk-h">
+  <form class="modal lockbox" id="lkf" autocomplete="off">
+    <button class="x" type="button" id="lk-x" aria-label="Cerrar">×</button>
+    <img class="fox" src="zorro.png" alt="" width="64" height="62">
+    <h3 id="lk-h" style="font-size:26px;font-weight:800">Redfox Studio</h3>
+    <p id="lk-sub">Escribe tu clave para entrar a tu panel.</p>
+    <label for="lk-p">Clave<input id="lk-p" type="password" autocomplete="current-password" minlength="6" required></label>
+    <label for="lk-p2" id="lk-p2w" hidden>Repite la clave<input id="lk-p2" type="password" autocomplete="new-password"></label>
+    <p class="err" id="lk-e" role="alert"></p>
+    <button class="btn" type="submit" id="lk-b">Entrar</button>
+    <button class="link" type="button" id="lk-r" hidden>Olvidé mi clave</button>
+  </form>
+</dialog>
+<input type="file" id="impf" accept="application/json,.json" hidden>
 
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
@@ -1093,7 +1116,7 @@ let view=ls.get('rd-vista','hoy');if(!['hoy','tablero','calendario','objetivos',
 const go=v=>{view=v;ls.set('rd-vista',v);document.querySelectorAll('#snav [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(v==='sitio')fillSform();refreshApp();$('amain').scrollTop=0;};
 $('snav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v);});
 function refreshApp(){
-  if(!S.edit)return;
+  if(!(S.edit||S.app))return;
   const all=tasks(),foc=all.filter(isFocus).length;
   $('fabn').textContent=foc;$('c-hoy').textContent=foc||'';$('c-tab').textContent=all.filter(t=>!t.done).length||'';
   const nv=K.items.filter(c=>c.st==='nuevo').length;$('c-cli').textContent=nv||'';
@@ -1116,7 +1139,7 @@ $('today').textContent=new Date().toLocaleDateString('es-CO',{weekday:'long',day
 applyTxt();renderGal();renderPlans();
 const enableEdit=()=>{$('navpanel').hidden=false;$('fab').hidden=false;renderPlans();refreshApp();if(location.hash==='#panel')openApp();};
 (async()=>{
-  if(!(window.claude&&window.claude.use))return;
+  if(!(window.claude&&window.claude.use)){initStatic();return;}
   const [db,user,assets]=await Promise.all(['db','user','assets'].map(n=>window.claude.use(n).catch(()=>null)));
   S.db=db;S.assets=assets;
   S.edit=!!(user&&await user.isOwner().catch(()=>false));
@@ -1138,6 +1161,72 @@ const enableEdit=()=>{$('navpanel').hidden=false;$('fab').hidden=false;renderPla
   }else $('syncst').textContent='Guardado en este navegador';
   enableEdit();
 })();
+
+/* ---------- versión pública: panel con clave ---------- */
+function initStatic(){
+  const sb=document.querySelector('#snav [data-v=sitio]');if(sb)sb.hidden=true;
+  if(view==='sitio')view='hoy';
+  $('appclose2').hidden=true;
+  const LK='rd-lock',enc=new TextEncoder();
+  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  const derive=async(pw,salt,it)=>{const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256));};
+  const stored=()=>{const v=ls.get(LK,null);return v&&v.s&&v.h&&v.i?v:null;};
+  let tries=0,waitUntil=0;
+  const unlocked=()=>{try{return sessionStorage.getItem('rd-unl')==='1'}catch(e){return false}};
+  const enter=()=>{try{sessionStorage.setItem('rd-unl','1')}catch(e){}S.app=true;$('fab').hidden=false;$('syncst').textContent='Guardado en este navegador';refreshApp();openApp();};
+  const lockNow=()=>{try{sessionStorage.removeItem('rd-unl')}catch(e){}S.app=false;$('fab').hidden=true;closeApp();toast('Panel bloqueado.');};
+  const askLock=()=>{
+    if(S.app){openApp();return;}
+    const setup=!stored();
+    $('lk-sub').textContent=setup?'Crea una clave de al menos 6 caracteres. Se guarda cifrada en este navegador y te la pediremos cada vez que entres.':'Escribe tu clave para entrar a tu panel.';
+    $('lk-p2w').hidden=!setup;$('lk-r').hidden=setup;$('lk-b').textContent=setup?'Crear clave y entrar':'Entrar';
+    $('lk-p').value='';$('lk-p2').value='';$('lk-e').textContent='';
+    $('lk-p').autocomplete=setup?'new-password':'current-password';
+    if(!(window.crypto&&crypto.subtle)){$('lk-e').textContent='Este navegador no permite claves seguras. Abre el sitio con https.';}
+    try{$('lock').showModal()}catch(e){$('lock').setAttribute('open','')}
+    $('lk-p').focus();
+  };
+  $('lkf').addEventListener('submit',async e=>{
+    e.preventDefault();const pw=$('lk-p').value,st=stored();
+    if(pw.length<6){$('lk-e').textContent='La clave debe tener al menos 6 caracteres.';return;}
+    if(!st){
+      if(pw!==$('lk-p2').value){$('lk-e').textContent='Las dos claves no coinciden.';return;}
+      const salt=crypto.getRandomValues(new Uint8Array(16)),it=210000;
+      ls.set(LK,{s:b64(salt),h:await derive(pw,salt,it),i:it});$('lock').close();enter();return;
+    }
+    if(Date.now()<waitUntil){$('lk-e').textContent='Demasiados intentos. Espera unos segundos.';return;}
+    $('lk-b').disabled=true;
+    const ok=(await derive(pw,unb64(st.s),st.i))===st.h;
+    $('lk-b').disabled=false;
+    if(ok){tries=0;$('lock').close();enter();}
+    else{tries++;if(tries>=5){waitUntil=Date.now()+30000;tries=0;}$('lk-e').textContent='Clave incorrecta.';$('lk-p').select();}
+  });
+  $('lk-x').addEventListener('click',()=>$('lock').close());
+  $('lk-r').addEventListener('click',e=>twoStep(e.currentTarget,'Toca otra vez: se borran la clave y los datos del panel en este navegador',()=>{['rd-lock','rd-tareas','rd-objetivos','rd-clientes','rd-notas'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});location.reload();}));
+  $('studiolink').addEventListener('click',askLock);
+  document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',e=>{if(!S.app){e.stopImmediatePropagation();closeApp();askLock();}},true));
+  $('lockbtn').addEventListener('click',lockNow);
+  /* copia de seguridad */
+  $('bk-exp').addEventListener('click',()=>{
+    const data={app:'redfox-studio',v:1,fecha:new Date().toISOString(),tareas:T.items,objetivos:G.items,clientes:K.items,notas:$('notes').value};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download='redfox-studio-'+TODAY+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+    toast('Copia descargada. Guárdala en un lugar seguro.');
+  });
+  $('bk-imp').addEventListener('click',()=>$('impf').click());
+  $('impf').addEventListener('change',async()=>{
+    const f=$('impf').files[0];$('impf').value='';if(!f)return;
+    try{const d=JSON.parse(await f.text());if(!d||d.app!=='redfox-studio')throw new Error('no es una copia de Redfox Studio');
+      const arr=x=>Array.isArray(x)?x.filter(o=>o&&typeof o==='object'&&typeof o.id==='string'):[];
+      T.items=arr(d.tareas);G.items=arr(d.objetivos);K.items=arr(d.clientes);
+      ls.set('rd-tareas',T.items);ls.set('rd-objetivos',G.items);ls.set('rd-clientes',K.items);
+      if(typeof d.notas==='string'){ls.set('rd-notas',d.notas);$('notes').value=d.notas;}
+      refreshApp();toast('Copia importada.');
+    }catch(err){toast('No se pudo importar: '+(err.message||'archivo inválido'));}
+  });
+  if(unlocked()){S.app=true;$('fab').hidden=false;$('syncst').textContent='Guardado en este navegador';refreshApp();}
+  if(location.hash==='#studio')askLock();
+  addEventListener('hashchange',()=>{if(location.hash==='#studio')askLock();});
+}
 
 /* ---------- servicios, brief y contacto ---------- */
 const rail=$('rail');
