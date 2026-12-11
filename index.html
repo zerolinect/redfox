@@ -1076,17 +1076,18 @@ $('upv').addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault(
 $('ub').addEventListener('click',async()=>{
   const t=$('ut').value.trim(),us=$('us');
   if(!t){us.textContent='Escribe un título para el proyecto.';$('ut').focus();return;}
-  if(!S.db||!S.assets){us.textContent='Para publicar, abre tu sitio desde su enlace en Claude.';return;}
+  if(!S.db){us.innerHTML='Estás viendo una copia sin conexión a tu base de datos. Para publicar, abre tu sitio aquí: <a href="https://claude.ai/artifact/5f2bs6tFAVxdHpFqGfiL7G" target="_blank" rel="noopener">tu sitio en Claude ↗</a>';return;}
   const base={t,cat:$('uc').value,y:$('uy').value.trim().slice(0,4),ct:Date.now()};
   if(uMode==='link'){
     const L=linkInfo($('ul').value);if(!L){us.textContent='Pega un enlace completo que empiece por https://';$('ul').focus();return;}
-    const k=$('uk').files[0];$('ub').disabled=true;us.textContent=k?'Subiendo portada…':'Publicando…';
+    const k=$('uk').files[0];if(k&&!S.assets){us.textContent='No se pudo subir la portada en esta vista. Quita la portada y publica solo el enlace.';return;}$('ub').disabled=true;us.textContent=k?'Subiendo portada…':'Publicando…';
     try{let asset='';if(k)asset=(await S.assets.upload(k)).id;await S.db.collection('galeria').doc().set({...base,type:'link',link:L.url,asset});us.textContent='Listo: “'+t+'” ya está en tu galería.';$('ut').value='';$('ul').value='';$('uk').value='';if(coverURL)URL.revokeObjectURL(coverURL);coverURL='';delete $('uc').dataset.touched;updPrev();}
     catch(err){us.textContent='No se pudo publicar: '+(err&&err.message||'error desconocido');}
     $('ub').disabled=false;return;
   }
   const f=$('uf').files[0];
   if(!f){us.textContent='Elige una imagen o un video.';return;}
+  if(!S.assets){us.textContent='La subida de archivos no está disponible en esta vista. Puedes publicar el proyecto como enlace.';return;}
   $('ub').disabled=true;us.textContent='Subiendo '+f.name+'…';
   try{const r=await S.assets.upload(f);await S.db.collection('galeria').doc().set({...base,asset:r.id,type:f.type.startsWith('video')?'video':'image'});us.textContent='Listo: “'+t+'” ya está en tu galería.';$('ut').value='';$('uf').value='';}
   catch(err){us.textContent='No se pudo subir: '+(err&&err.message||'error desconocido');}
