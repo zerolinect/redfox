@@ -11,7 +11,7 @@
 <meta name="claude:search" content="Sitio del estudio creativo Redfox: diseño gráfico, logos, edición de video y páginas web con enfoque en marketing digital, con paquetes de precios, galería de proyectos por categorías y un panel privado de tareas del día. Estética oscura y sobria con acento en degradado naranja a rojo y logo de zorro geométrico. Portafolio de diseñador, landing de estudio de branding, dashboard personal.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE a design studio's own site: calm, precise, premium; the brand colour used sparingly
    IDEA the Redfox brand board: deep black boards, one glowing orange-red edge, the line-art fox as signature
@@ -379,109 +379,438 @@ body.lock{overflow:hidden}
 
 .fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 16px 40px -12px rgba(0,0,0,.8)}
 .fab em{font-style:normal;background:#0a0a0a;color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.uprow{grid-template-columns:repeat(2,minmax(0,1fr))}.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:840px){.nav ul{display:none}.nav-r{margin-left:auto}.hero-grid,.about,.cta-band{grid-template-columns:minmax(0,1fr)}.studio{max-width:460px;width:100%;justify-self:center;aspect-ratio:auto;padding:44px 16px 16px;gap:32px}.studio>img{width:46%;margin-top:0}.studio figcaption{position:relative;left:auto;right:auto;bottom:auto;width:100%}.portrait{aspect-ratio:16/10}}
-@media(max-width:560px){.grid,.steps,.uprow,.values{grid-template-columns:minmax(0,1fr)}.logo img{height:26px}.nav .btn{padding:0 14px}.nav-r .ghost{display:none}.studio figcaption{flex-direction:column;align-items:start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.studio img{animation:none}.work .art svg,.btn,.svc,.panel,.scrim{transition:none}}
+/* ===== Redfox 2: dirección "Ember" =====
+   IDEA un estudio nocturno: negro profundo, brasas naranja→rojo que respiran, tipografía editorial enorme (Syne) y capas de vidrio
+   MOVIMIENTO intro breve, titulares por palabras, revelado al desplazarse, parallax del zorro, botones magnéticos, luz que sigue al cursor */
+:root{--bg:#070708;--card:#111113;--line:#1f1f22;--line2:#2b2b2f;--ease:cubic-bezier(.2,.8,.2,1);--ease2:cubic-bezier(.65,0,.35,1)}
+body{background:var(--bg)}
+.site-h,.hero h1,#servicios h2,#portafolio h2,#precios h2,#proceso h2,#sobre-mi h2,#contacto h2,.wordmark{font-family:Syne,Manrope,sans-serif;font-weight:800;letter-spacing:-.04em}
+.g{background:linear-gradient(100deg,#ffb15a,#ff7a00 20%,#ff3a12 45%,#d0101c 65%,#ff7a00 85%,#ffb15a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshift 9s linear infinite}
+@keyframes gshift{to{background-position:-220% 0}}
+.band{padding-block:clamp(64px,7vw,112px)}
+.grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* intro */
+.intro{position:fixed;inset:0;z-index:90;background:#050506;display:grid;place-items:center;transition:transform .9s var(--ease2) .1s}
+.intro-in{display:grid;justify-items:center;gap:22px;transition:opacity .4s}
+.intro img{width:84px;filter:drop-shadow(0 10px 30px rgba(255,60,0,.5));animation:ipop .7s var(--ease) both}
+.intro-bar{width:140px;height:2px;background:#ffffff14;border-radius:2px;overflow:hidden}
+.intro-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;animation:ibar .8s var(--ease2) both}
+@keyframes ipop{from{opacity:0;transform:scale(.7) rotate(-8deg)}}
+@keyframes ibar{from{transform:scaleX(0)}}
+.loaded .intro{transform:translateY(-101%)}
+.loaded .intro-in{opacity:0}
+.no-intro .intro{display:none}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1px solid rgba(255,140,60,.55);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s,opacity .3s;opacity:0;mix-blend-mode:screen}
+.cur i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ff7a00}
+.cur.on{opacity:1}
+.cur.hov{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,90,0,.12);border-color:rgba(255,120,40,.9)}
+@media (hover:hover) and (pointer:fine){.has-cur,.has-cur a,.has-cur button{cursor:none}.has-cur input,.has-cur textarea,.has-cur select,.has-cur .app,.has-cur .app *,.has-cur dialog,.has-cur dialog *{cursor:auto}}
+.has-cur .app~.cur,.app:not([hidden])~.cur{display:none}
+/* cabecera */
+header{background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;transition:background .4s,border-color .4s,transform .45s var(--ease)}
+header.solid{background:rgba(7,7,8,.72);backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:var(--line)}
+header.hide{transform:translateY(-100%)}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav ul a:hover::after,.nav ul a.act::after{transform:scaleX(1);transform-origin:left}
+.nav ul a.act{color:var(--ink)}
+.m-only{display:none}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:#0e0e10;position:relative;cursor:pointer}
+.burger i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:#fff;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:26px}
+.burger[aria-expanded=true] i:first-child{top:22px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{top:22px;transform:rotate(-45deg)}
+/* botones */
+.btn{background:linear-gradient(120deg,#ff7a00,#ff3a12 35%,#d0101c 55%,#ff5a00 80%,#ffb15a);background-size:220% 100%;background-position:0 0;transition:transform .35s var(--ease),box-shadow .35s,border-color .3s,background-position .6s var(--ease),background-color .3s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 40px -14px rgba(255,80,0,.8)}
+.btn>svg{transition:transform .35s var(--ease)}
+.btn:hover>svg{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:#ffffff0d;border-color:#ffffff40;box-shadow:none}
+.plan:not(.hot) .btn{background:#fff}
+.plan:not(.hot) .btn:hover{background:#ffe9da;box-shadow:0 14px 36px -16px rgba(255,255,255,.5)}
+.btn.big{min-height:58px;padding:0 30px;font-size:16px}
+.mag{will-change:transform}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;padding:clamp(110px,14vh,150px) max(5vw,20px) 70px}
+.hero::before{display:none}
+.aura{position:absolute;inset:0;pointer-events:none}
+.aura i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.aura .a1{width:52vw;height:52vw;right:-12vw;top:-18vw;background:radial-gradient(closest-side,rgba(255,90,0,.34),transparent);animation:drift 16s ease-in-out infinite}
+.aura .a2{width:38vw;height:38vw;left:-14vw;bottom:-16vw;background:radial-gradient(closest-side,rgba(208,16,28,.28),transparent);animation:drift 20s ease-in-out infinite reverse}
+.aura .a3{width:22vw;height:22vw;left:38%;top:12%;background:radial-gradient(closest-side,rgba(255,170,80,.12),transparent);animation:drift 13s ease-in-out infinite}
+@keyframes drift{33%{translate:3vw 2vw}66%{translate:-2vw 3vw}}
+.mesh{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cfcfd4;margin-bottom:28px;padding:8px 16px 8px 12px;border:1px solid var(--line2);border-radius:999px;background:#ffffff06;backdrop-filter:blur(6px)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#ff6a00;box-shadow:0 0 0 0 rgba(255,106,0,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,106,0,0)}100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}}
+.hero h1{font-size:clamp(46px,6.3vw,100px);line-height:.95;letter-spacing:-.05em;margin-bottom:30px}
+.hero .lead{font-size:clamp(17px,1.4vw,19px);margin-bottom:40px;max-width:46ch;color:#a9a9b0}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.split.in .w>span{transform:none}
+.stage{position:relative;aspect-ratio:4/5;border-radius:32px;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 40%,rgba(255,90,0,.16),transparent 70%),linear-gradient(180deg,#141416,#0b0b0c);border:1px solid var(--line2);box-shadow:0 40px 120px -40px rgba(255,60,0,.35),inset 0 1px 0 #ffffff10}
+.stage::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,#ff7a00 75%,#e01e1e 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.orbit{position:absolute;border-radius:50%;border:1px dashed #ffffff18;pointer-events:none}
+.o1{width:78%;aspect-ratio:1;top:12%;animation:rot 40s linear infinite}
+.o2{width:52%;aspect-ratio:1;top:25%;border-style:solid;border-color:#ff6a0026;animation:rot 28s linear infinite reverse}
+@keyframes rot{to{rotate:360deg}}
+.fox{position:relative;width:54%;margin-top:-18%;will-change:transform}
+.fox img{width:100%;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 30px 60px rgba(255,50,0,.45))}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:600 14px Inter,sans-serif;background:rgba(20,20,22,.7);border:1px solid #ffffff1c;backdrop-filter:blur(10px);box-shadow:0 14px 40px -14px #000;will-change:transform}
+.chip svg{width:16px;height:16px;fill:none;stroke:#ff7a00;stroke-width:2;stroke-linejoin:round}
+.c1{left:-7%;top:18%;animation:bob 6s ease-in-out infinite}
+.c2{right:-6%;top:40%;animation:bob 7s ease-in-out infinite .8s}
+.c3{left:4%;top:58%;animation:bob 8s ease-in-out infinite 1.6s}
+@keyframes bob{50%{translate:0 -10px}}
+.stage figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:rgba(16,16,18,.75);backdrop-filter:blur(12px);border:1px solid var(--line2)}
+.stage .fc{flex:1}
+.stage figcaption b{display:block;font:700 15px Manrope,sans-serif}
+.stage figcaption .fc span{font-size:12.5px;color:var(--soft)}
+.values{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(56px,8vh,90px);border:0;width:100%}
+.values div{padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff07,#ffffff02);backdrop-filter:blur(6px)}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:24px;height:38px;border:1px solid #ffffff30;border-radius:14px;translate:-50% 0}
+.scrollcue i{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#ff7a00;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+/* ticker */
+.tkw{overflow:hidden;padding:24px 0;margin-top:-14px;position:relative;z-index:1}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#0b0b0c;padding:22px 0;rotate:-1.2deg;margin:0 -2vw;position:relative}
+.tk{display:flex;gap:40px;width:max-content;animation:tick 34s linear infinite;font:800 clamp(22px,2.6vw,36px)/1 Syne,Manrope,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.tk span{color:transparent;-webkit-text-stroke:1px #ffffff55}
+.tk span:nth-child(4n+1){color:#fff;-webkit-text-stroke:0}
+.tk b{color:#ff5a00;font-size:.7em;align-self:center}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* encabezados de sección */
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#bdbdc3;gap:14px}
+.eyebrow::before{display:none}
+.eyebrow span{font:700 12px Inter,sans-serif;color:#ff7a00;padding:3px 9px;border:1px solid #ff6a0055;border-radius:999px;letter-spacing:.04em}
+#servicios h2,#portafolio h2,#precios h2,#proceso h2,#sobre-mi h2{font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.045em;max-width:18ch}
+.sec-head{margin-bottom:clamp(40px,5vw,64px)}
+/* servicios: bento */
+.rail{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;gap:16px;padding:0}
+.rail .svc:nth-child(1),.rail .svc:nth-child(2){grid-column:span 3}
+.rail .svc:nth-child(n+3){grid-column:span 2}
+.rail-nav{display:none}
+.svc{position:relative;overflow:hidden;min-height:340px;padding:30px;border-radius:26px;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,106,0,.13),transparent 45%),linear-gradient(180deg,#141416,#0e0e10);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;transform-style:preserve-3d}
+.svc::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),#ff7a00,transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.svc:hover{border-color:#ffffff1a;box-shadow:0 30px 80px -30px rgba(255,70,0,.35)}
+.svc:hover::after{opacity:1}
+.svc .n{position:absolute;top:24px;right:28px;font:800 64px/1 Syne,Manrope,sans-serif;color:transparent;-webkit-text-stroke:1px #ffffff1c;letter-spacing:-.04em;transition:-webkit-text-stroke-color .4s}
+.svc:hover .n{-webkit-text-stroke-color:#ff6a0080}
+.ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#ffffff06;border:1px solid #ffffff12;margin-bottom:8px;transition:transform .5s var(--ease)}
+.ico svg{width:34px;height:34px}
+.svc:hover .ico{transform:translateY(-4px) rotate(-6deg)}
+.svc h3{font:800 clamp(22px,2vw,28px)/1.1 Syne,Manrope,sans-serif;letter-spacing:-.03em}
+.svc p{max-width:36ch;position:relative;z-index:1}
+.svc ul{position:relative;z-index:1}
+.deco{position:absolute;right:-30px;bottom:-30px;width:200px;height:200px;fill:none;stroke:#ff6a00;stroke-width:1;opacity:.18;transition:transform 1.2s var(--ease),opacity .4s}
+.svc:hover .deco{transform:rotate(45deg) scale(1.08);opacity:.35}
+.deco.spark{width:220px;height:90px;right:-10px;bottom:30px;stroke-width:2.5;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.4s var(--ease),opacity .4s;transform:none!important}
+.svc.in .deco.spark{stroke-dashoffset:0}
+.swatch{position:absolute;right:26px;bottom:26px;display:flex}
+.swatch i{width:30px;height:30px;border-radius:50%;border:2px solid #111;margin-left:-8px;transition:margin .5s var(--ease)}
+.swatch i:nth-child(1){background:#ff7a00}.swatch i:nth-child(2){background:#e01e1e}.swatch i:nth-child(3){background:#f4f4f5}.swatch i:nth-child(4){background:#2b2b2f}
+.svc:hover .swatch i{margin-left:4px}
+.wave{position:absolute;right:24px;bottom:28px;display:flex;align-items:center;gap:3px;height:36px}
+.wave i{width:3px;height:30%;border-radius:2px;background:#ff6a00;opacity:.55;animation:eq 1.2s ease-in-out infinite;animation-play-state:paused}
+.wave i:nth-child(3n){animation-delay:-.4s}.wave i:nth-child(3n+1){animation-delay:-.8s}.wave i:nth-child(4n){animation-duration:.9s}
+.svc:hover .wave i{animation-play-state:running}
+@keyframes eq{50%{height:100%}}
+.code{position:absolute;right:26px;bottom:30px;display:grid;gap:6px;justify-items:end}
+.code i{height:6px;border-radius:3px;background:#ffffff1c;transition:width .6s var(--ease),background .4s}
+.code i:nth-child(1){width:70px}.code i:nth-child(2){width:46px}.code i:nth-child(3){width:58px}
+.svc:hover .code i:nth-child(1){width:96px;background:#ff6a0080}.svc:hover .code i:nth-child(2){width:72px}.svc:hover .code i:nth-child(3){width:30px;background:#e01e1e90}
+/* filtros */
+.filters{background:#0d0d0f;border-color:var(--line2);position:relative}
+.filters button{transition:color .3s,background .35s var(--ease)}
+.filters button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 8px 24px -10px rgba(255,80,0,.8)}
+/* galería editorial */
+.gal-sec{margin-top:clamp(48px,6vw,80px)}
+.gal-h{border-bottom:1px solid var(--line)}
+.gal-h h3{font-family:Syne,Manrope,sans-serif;font-size:clamp(26px,3vw,38px)}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;grid-auto-flow:dense}
+@media(min-width:1001px){.grid .work{grid-column:span 3}
+.grid .work:nth-child(4n+1){grid-column:span 4}.grid .work:nth-child(4n+1) .art{aspect-ratio:16/10}
+.grid .work:nth-child(4n+2){grid-column:span 2}.grid .work:nth-child(4n+2) .art{aspect-ratio:auto;height:calc(100% - 46px)}
+.grid .work:last-child:nth-child(4n+1),.grid .work:last-child:nth-child(4n+3){grid-column:span 6}
+.grid .work:last-child:nth-child(4n+1) .art,.grid .work:last-child:nth-child(4n+3) .art{aspect-ratio:21/9}}
+.work .art{border-radius:22px;border:1px solid var(--line);transform:translateZ(0)}
+.work .art>svg,.work .art img,.work .art .lnk img,.work .art .lnk svg{transition:transform 1s var(--ease),filter .6s}
+.work:hover .art svg,.work:hover .art img{transform:scale(1.06)}
+.work .art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));opacity:0;transition:opacity .5s}
+.work:hover .art::after{opacity:1}
+.work .meta{padding-top:16px}
+.work .meta h3{font:700 18px Manrope,sans-serif;letter-spacing:-.02em}
+.reveal-img,.work .art{clip-path:inset(0 0 0 0 round 22px)}
+.js .work.rv .art,.js .reveal-img.rv-m{clip-path:inset(18% 8% 18% 8% round 22px)}
+.js .work.rv.in .art,.js .reveal-img.rv-m.in{clip-path:inset(0 0 0 0 round 22px);transition:clip-path 1.2s var(--ease),opacity 1s}
+#gbody{transition:opacity .35s,transform .35s var(--ease)}
+#gbody.swap{opacity:0;transform:translateY(10px)}
+.plat{transition:transform .4s var(--ease)}
+.work:hover .plat{transform:translateY(-3px)}
+/* precios */
+.plans{gap:18px}
+.plan{border-radius:26px;background:radial-gradient(500px circle at var(--mx,50%) var(--my,-20%),rgba(255,106,0,.09),transparent 45%),linear-gradient(180deg,#141416,#0e0e10);border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
+.plan:not(.pform):hover{transform:translateY(-6px);border-color:#ffffff1c;box-shadow:0 30px 80px -34px rgba(255,70,0,.4)}
+.plan.hot{background:radial-gradient(500px circle at var(--mx,50%) var(--my,-20%),rgba(255,106,0,.2),transparent 50%),linear-gradient(180deg,#1d120c,#111113) padding-box,conic-gradient(from var(--ang,0deg),#ff7a00,#e01e1e,#2a2a2a 40%,#2a2a2a 60%,#ff7a00) border-box;border:1px solid transparent;animation:spin 8s linear infinite}
+.plan h3{font:800 24px/1.1 Syne,Manrope,sans-serif;letter-spacing:-.03em}
+.price{font-size:clamp(36px,3.4vw,46px)}
+.plan.hot .price{background:linear-gradient(100deg,#fff,#ffd2b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan .btn{min-height:52px}
+.badge{box-shadow:0 6px 20px -6px rgba(255,80,0,.8)}
+/* proceso: línea de tiempo */
+.steps{list-style:none;margin:0;padding:56px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;border:0;position:relative;counter-reset:none}
+.steps::before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:var(--line2);border-radius:2px}
+.steps::after{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:var(--grad);border-radius:2px;transform-origin:left;transform:scaleX(var(--prog,0));box-shadow:0 0 16px rgba(255,90,0,.7)}
+.steps li{position:relative;padding:28px 22px 26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#121214,#0d0d0f);transition:border-color .4s,transform .5s var(--ease)}
+.steps li::before{content:"";position:absolute;top:-42px;left:22px;width:14px;height:14px;border-radius:50%;background:#0d0d0f;border:2px solid var(--line2);transition:background .4s,border-color .4s,box-shadow .4s}
+.steps li.on::before{background:#ff6a00;border-color:#ff6a00;box-shadow:0 0 0 6px rgba(255,106,0,.18)}
+.steps li.on{border-color:#ff6a0040}
+.steps li:hover{transform:translateY(-4px)}
+.steps b{display:block;font:800 54px/1 Syne,Manrope,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #ffffff35;margin-bottom:18px;transition:-webkit-text-stroke-color .4s,color .4s}
+.steps li.on b{-webkit-text-stroke-color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.steps h3{font-size:19px}
+/* sobre mí */
+.about{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px)}
+.portrait-w{position:relative}
+.portrait{aspect-ratio:4/5;border-radius:30px;border:0;overflow:hidden;rotate:-2deg;box-shadow:0 50px 120px -50px rgba(255,60,0,.45)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(208,16,28,.35)),linear-gradient(0deg,rgba(7,7,8,.6),transparent 35%);mix-blend-mode:multiply;pointer-events:none}
+.portrait img{filter:contrast(1.05) saturate(.92);transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.portrait.in img,.portrait-w.in .portrait img{transform:scale(1)}
+.portrait-w::before{content:"";position:absolute;inset:6% -5% -5% 6%;border-radius:32px;border:1px solid #ff6a0050;rotate:3deg;pointer-events:none}
+.ring{position:absolute;right:-34px;top:-34px;width:150px;height:150px;animation:rot 22s linear infinite;z-index:2}
+.ring text{font:700 13.5px Inter,sans-serif;letter-spacing:.24em;fill:#fff}
+.mini-fox{position:absolute;right:21px;top:20px;width:40px;z-index:2;filter:drop-shadow(0 6px 14px rgba(255,60,0,.6))}
+.role{font-family:Syne,Manrope,sans-serif;font-size:20px}
+.about p.t{font-size:18px;color:#c9c9cf}
+.spec{list-style:none;padding:0;margin:32px 0 36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spec li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#ffffff04;font-weight:600;font-size:15px;transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.spec li:hover{border-color:#ff6a0060;background:#ff6a000a;transform:translateX(4px)}
+.spec i{font:800 13px Syne,sans-serif;font-style:normal;color:#ff7a00}
+/* cierre */
+.cta-band{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#0d0d0f;border:1px solid var(--line2);border-radius:36px;padding:clamp(36px,6vw,96px);isolation:isolate}
+.cb-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 15% 100%,rgba(255,90,0,.45),transparent 60%),radial-gradient(50% 60% at 100% 0%,rgba(208,16,28,.35),transparent 60%);animation:glow 10s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.15) translate(2%,-3%)}}
+.cta-band>.cb-fox{position:absolute;right:-6%;bottom:-18%;width:min(46%,520px);opacity:.08;filter:none;transform:none;top:auto;z-index:-1}
+.cta-band .eyebrow{color:#e6e6ea}
+.giant{font-size:clamp(36px,4.3vw,66px)!important;line-height:.92;letter-spacing:-.055em;color:#fff}
+.cb-p{color:#d7d7dc;font-size:18px;margin-top:22px;max-width:40ch}
+.cta-band .cta{margin-top:36px}
+.ways a{position:relative;background:rgba(255,255,255,.04);border:1px solid #ffffff14;backdrop-filter:blur(10px);padding:18px 20px;border-radius:18px;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.ways a:hover{background:rgba(255,255,255,.08);border-color:#ff6a0070;transform:translateX(-4px)}
+.ways .w-wa{background:linear-gradient(120deg,rgba(37,211,102,.18),rgba(37,211,102,.06));border-color:rgba(37,211,102,.4)}
+.ways em{margin-left:auto;font-style:normal;opacity:.6;transition:transform .35s var(--ease),opacity .3s}
+.ways a:hover em{transform:translate(3px,-3px);opacity:1}
+.ways span{flex:1}
+/* pie */
+footer{border-top:0}
+footer .band{padding-block:56px 36px}
+footer .wrap{display:block}
+.f-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer nav a{position:relative}
+.social a{position:relative;transition:border-color .3s,background .3s,transform .35s var(--ease)}
+.social a:hover{border-color:#ff6a00;background:#ff6a0014;transform:translateY(-3px)}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 4px;padding:4px 10px;border-radius:8px;background:#1d1d20;border:1px solid var(--line2);font:600 12px Inter,sans-serif;color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;translate:-50% 0}
+.wordmark{font-size:clamp(56px,14.5vw,232px);line-height:.8;text-align:center;margin:clamp(40px,6vw,72px) 0 28px;color:transparent;-webkit-text-stroke:1px #ffffff1e;background:linear-gradient(180deg,#ff6a0030,transparent 70%);-webkit-background-clip:text;background-clip:text;user-select:none;letter-spacing:-.06em}
+.copy{border-top:1px solid var(--line)}
+/* revelado al desplazarse */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .svc.rv.in,.js .plan.rv.in,.js .steps li.rv.in{transition:opacity 1s var(--ease) var(--d,0s),transform .5s var(--ease),border-color .4s,box-shadow .5s}
+/* responsive */
+@media(max-width:1100px){.rail .svc:nth-child(n){grid-column:span 3}.rail .svc:nth-child(5){grid-column:span 6}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps::before,.steps::after{display:none}.steps li::before{display:none}.steps{padding-top:0}}
+@media(max-width:1000px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .work:nth-child(n){grid-column:span 1}.grid .work:nth-child(3n+1){grid-column:span 2}.grid .work:nth-child(n) .art{aspect-ratio:4/3;height:auto}.grid .work:nth-child(3n+1) .art{aspect-ratio:16/9}.uprow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.nav ul{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:6px;margin:0;padding:96px 8vw 40px;background:rgba(7,7,8,.97);backdrop-filter:blur(20px);clip-path:circle(0 at calc(100% - 44px) 36px);transition:clip-path .7s var(--ease2);visibility:hidden}
+ .nav ul.open{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible}
+ .nav ul a{font:800 clamp(34px,9vw,54px)/1.15 Syne,Manrope,sans-serif;color:#fff;letter-spacing:-.04em;display:inline-block;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s var(--ease)}
+ .nav ul.open a{opacity:1;transform:none}
+ .nav ul.open li:nth-child(2) a{transition-delay:.05s}.nav ul.open li:nth-child(3) a{transition-delay:.1s}.nav ul.open li:nth-child(4) a{transition-delay:.15s}.nav ul.open li:nth-child(5) a{transition-delay:.2s}.nav ul.open li:nth-child(6) a{transition-delay:.25s}
+ .nav ul a::after{display:none}.m-only{display:block}
+ .burger{display:block}.nav-r{margin-left:auto}
+ .hero-grid,.about,.cta-band{grid-template-columns:minmax(0,1fr)}
+ .hero{min-height:auto;padding-top:120px}
+ .stage{max-width:440px;width:100%;justify-self:center;aspect-ratio:auto;padding:56px 16px 16px;gap:28px;align-content:start}
+ .fox{width:44%;margin:0 auto}.orbit{display:none}
+ .stage figcaption{position:relative;left:auto;right:auto;bottom:auto}
+ .chip{font-size:12.5px;padding:8px 12px}.c1{left:4%;top:14px}.c2{right:4%;top:44px}.c3{left:auto;right:10%;top:auto;bottom:120px}
+ .portrait{aspect-ratio:4/4.4;max-width:520px}.ring{right:-6px;top:-30px;width:120px;height:120px}.mini-fox{right:34px;top:10px;width:34px}
+ .cta-band>.cb-fox{width:70%}
+}
+@media(max-width:640px){.rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-right:calc(-1*max(5vw,20px));padding-right:max(5vw,20px)}.rail .svc:nth-child(n){grid-column:auto}.rail-nav{display:flex}.svc{min-height:330px}
+ .steps{grid-template-columns:minmax(0,1fr);padding-left:28px}.steps::before,.steps::after{display:block;left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.steps::after{transform:scaleY(var(--prog,0));transform-origin:top}.steps li::before{display:block;top:30px;left:-28px}
+ .values,.grid,.uprow{grid-template-columns:minmax(0,1fr)}.grid .work:nth-child(n){grid-column:auto}.grid .work:nth-child(n) .art{aspect-ratio:4/3;height:auto}
+ .spec{grid-template-columns:minmax(0,1fr)}
+ .logo img{height:26px}.nav .btn.sm{padding:0 14px}.nav-r .ghost{display:none}
+ .stage figcaption{flex-wrap:wrap}.stage .dot{width:100%}
+ .ticker{padding:16px 0}.hero h1{font-size:clamp(40px,11.5vw,56px)}
+ .scrollcue{display:none}.cta .btn.big{width:100%}
+}
+@media(max-width:400px){.nav-r [data-brief]{display:none}}
+@media(max-width:640px){#servicios h2,#portafolio h2,#precios h2,#proceso h2,#sobre-mi h2{font-size:clamp(30px,8.8vw,42px)}.giant{font-size:clamp(34px,9.6vw,46px)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv,.js .work.rv .art,.split .w>span{opacity:1!important;transform:none!important;clip-path:none!important}.intro,.cur{display:none!important}}
+html{overflow-x:clip}
+header{position:fixed;left:0;right:0;top:0}
+header.mopen{backdrop-filter:none!important;transform:none!important;background:transparent!important;border-bottom-color:transparent!important}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<script>
+document.documentElement.classList.add('js');
+function rdSplit(el){
+  if(!el||el.querySelector('.w'))return;
+  const walk=(node,inG)=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const parts=n.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
+        parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(' ');return;}
+          const w=document.createElement('span');w.className='w';const i=document.createElement('span');if(inG)i.className='g';i.textContent=p;w.append(i);f.append(w);});
+        n.replaceWith(f);
+      }else if(n.nodeType===1&&!n.classList.contains('w')){
+        const g=inG||n.classList.contains('g');walk(n,g);
+        if(n.classList.contains('g')){n.classList.remove('g');n.classList.add('gw');}
+      }
+    });
+  };
+  walk(el,false);el.dataset.split='1';
+  let k=0;el.querySelectorAll('.w>span').forEach(s=>{s.style.transitionDelay=(k++*0.07)+'s';});
+}
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff2a12"/><stop offset="1" stop-color="#c0001a"/></linearGradient></defs></svg>
 
-<header>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-in"><img src="zorro.png" alt="" width="120" height="116"><span class="intro-bar"><i></i></span></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><i></i></div>
+
+<header id="top">
   <nav class="nav" aria-label="Principal">
     <a class="logo" href="#inicio" aria-label="Redfox, inicio"><img src="logo-redfox.png" alt="Redfox" width="96" height="30"></a>
-    <ul>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#precios">Precios</a></li>
-      <li><a href="#portafolio">Proyectos</a></li>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
+    <ul id="menu">
+      <li><a href="#servicios" data-sec>Servicios</a></li>
+      <li><a href="#portafolio" data-sec>Proyectos</a></li>
+      <li><a href="#precios" data-sec>Precios</a></li>
+      <li><a href="#proceso" data-sec>Proceso</a></li>
+      <li><a href="#sobre-mi" data-sec>Sobre mí</a></li>
+      <li class="m-only"><a href="#contacto">Contacto</a></li>
     </ul>
     <div class="nav-r">
       <button class="btn ghost sm" type="button" id="navpanel" data-panel hidden>Mi panel</button>
-      <button class="btn sm" type="button" data-brief>Cotizar proyecto</button>
+      <button class="btn sm mag" type="button" data-brief><span>Cotizar proyecto</span></button>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
     </div>
   </nav>
 </header>
 
-<section class="band hero" id="inicio">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Estudio creativo · Colombia</p>
-        <h1 id="h1t">Tu marca merece <span class="g">destacar.</span></h1>
-        <p class="lead" id="leadt">En Redfox creamos logos, identidad visual, edición de video y páginas web pensados para vender en digital. Diseño con estrategia para que tu negocio se vea profesional y se recuerde.</p>
-        <div class="cta">
-          <button class="btn" type="button" data-brief>Cotiza tu proyecto</button>
-          <a class="btn ghost" href="#portafolio">Ver proyectos</a>
-        </div>
+<section class="hero" id="inicio">
+  <div class="aura" aria-hidden="true"><i class="a1" data-depth="18"></i><i class="a2" data-depth="-26"></i><i class="a3" data-depth="10"></i></div>
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker rv"><span class="pulse"></span>Estudio creativo · Colombia</p>
+      <h1 id="h1t" class="split">Tu marca merece <span class="g">destacar.</span></h1>
+      <p class="lead rv" id="leadt">En Redfox creamos logos, identidad visual, edición de video y páginas web pensados para vender en digital. Diseño con estrategia para que tu negocio se vea profesional y se recuerde.</p>
+      <div class="cta rv">
+        <button class="btn mag big" type="button" data-brief><span>Cotiza tu proyecto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn ghost mag big" href="#portafolio"><span>Ver proyectos</span></a>
       </div>
-      <figure class="studio" style="margin:0">
-        <div class="lines"></div>
-        <img src="zorro.png" alt="Logo de Redfox" width="600" height="581">
-        <figcaption><img class="avatar" src="ronny-avatar.jpg" alt="" width="44" height="44"><span style="flex:1"><b>Ronny, fundador de Redfox</b><span>Diseño gráfico y multimedia · Marketing digital</span></span><span class="dot">Agenda abierta</span></figcaption>
-      </figure>
     </div>
-    <div class="values">
-      <div><b>Respuesta en 24 h</b><span>Te contesto rápido por WhatsApp.</span></div>
-      <div><b>Primera propuesta en 48 h</b><span>Ideas concretas desde el inicio.</span></div>
-      <div><b>Archivos completos</b><span>Listos para imprimir y publicar.</span></div>
-      <div><b>Enfoque en marketing</b><span>Diseño que ayuda a vender.</span></div>
-    </div>
+    <figure class="stage rv" id="stage" style="margin:0">
+      <div class="orbit o1" aria-hidden="true"></div><div class="orbit o2" aria-hidden="true"></div>
+      <div class="fox" data-depth="22"><img src="zorro.png" alt="Logo de Redfox" width="600" height="581" fetchpriority="high"></div>
+      <span class="chip c1" data-depth="-34"><svg viewBox="0 0 24 24"><path d="M5 4l4 5 3-3 3 3 4-5v8l3 3-10 8L2 15l3-3z"/></svg>Logos</span>
+      <span class="chip c2" data-depth="40"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Video</span>
+      <span class="chip c3" data-depth="-20"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M2 8h20M9 13l-2 2 2 2M15 13l2 2-2 2"/></svg>Web</span>
+      <figcaption><img class="avatar" src="ronny-avatar.jpg" alt="" width="44" height="44"><span class="fc"><b>Ronny, fundador de Redfox</b><span>Diseño gráfico y multimedia · Marketing digital</span></span><span class="dot">Agenda abierta</span></figcaption>
+    </figure>
   </div>
+  <div class="wrap values">
+    <div class="rv"><b>Respuesta en 24 h</b><span>Te contesto rápido por WhatsApp.</span></div>
+    <div class="rv"><b>Primera propuesta en 48 h</b><span>Ideas concretas desde el inicio.</span></div>
+    <div class="rv"><b>Archivos completos</b><span>Listos para imprimir y publicar.</span></div>
+    <div class="rv"><b>Enfoque en marketing</b><span>Diseño que ayuda a vender.</span></div>
+  </div>
+  <a class="scrollcue" href="#servicios" aria-label="Bajar a servicios"><i></i></a>
 </section>
 
-<section class="band" id="servicios" style="padding-top:0">
+<div class="tkw" aria-hidden="true"><div class="ticker"><div class="tk"><span>Diseño de logos</span><b>✦</b><span>Identidad visual</span><b>✦</b><span>Edición de video</span><b>✦</b><span>Páginas web</span><b>✦</b><span>Marketing digital</span><b>✦</b><span>Diseño de logos</span><b>✦</b><span>Identidad visual</span><b>✦</b><span>Edición de video</span><b>✦</b><span>Páginas web</span><b>✦</b><span>Marketing digital</span><b>✦</b></div></div></div>
+
+<section class="band" id="servicios">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">Servicios</p>
-        <h2>Todo lo que tu marca necesita para verse bien</h2>
+        <p class="eyebrow rv"><span>01</span>Servicios</p>
+        <h2 class="split">Todo lo que tu marca necesita para <span class="g">verse bien</span></h2>
       </div>
       <div class="rail-nav"><button class="arrow" type="button" id="rprev" aria-label="Servicio anterior">←</button><button class="arrow" type="button" id="rnext" aria-label="Servicio siguiente">→</button></div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Servicios">
-      <article class="svc"><span class="n">01</span>
-        <svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><path d="M14 10l10 12 8-8 8 8 10-12v20l8 8-26 22L6 38l8-8z"/></svg>
+      <article class="svc tilt rv s-logo"><span class="n">01</span>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><path d="M14 10l10 12 8-8 8 8 10-12v20l8 8-26 22L6 38l8-8z"/></svg></div>
         <h3>Diseño de logos</h3>
         <p>Un logo único, pensado para tu negocio y fácil de recordar.</p>
         <ul><li>Propuestas a tu medida</li><li>Versiones y variantes</li><li>Archivos para imprimir y redes</li></ul>
+        <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="40"/><path d="M30 100h140M100 30v140"/></svg>
       </article>
-      <article class="svc"><span class="n">02</span>
-        <svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5"><rect x="8" y="8" width="22" height="22" rx="4"/><circle cx="45" cy="19" r="11"/><path d="M8 56l11-18 11 18z"/><rect x="34" y="34" width="22" height="22" rx="11"/></svg>
+      <article class="svc tilt rv s-id"><span class="n">02</span>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5"><rect x="8" y="8" width="22" height="22" rx="4"/><circle cx="45" cy="19" r="11"/><path d="M8 56l11-18 11 18z"/><rect x="34" y="34" width="22" height="22" rx="11"/></svg></div>
         <h3>Identidad visual</h3>
         <p>Colores, tipografías y reglas para que tu marca se vea igual en todos lados.</p>
         <ul><li>Manual de marca</li><li>Papelería</li><li>Plantillas</li></ul>
+        <div class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </article>
-      <article class="svc"><span class="n">03</span>
-        <svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="14" width="40" height="36" rx="6"/><path d="M46 26l12-8v28l-12-8z"/><path d="M21 24l12 8-12 8z"/></svg>
+      <article class="svc tilt rv s-vid"><span class="n">03</span>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="14" width="40" height="36" rx="6"/><path d="M46 26l12-8v28l-12-8z"/><path d="M21 24l12 8-12 8z"/></svg></div>
         <h3>Edición de video</h3>
         <p>Reels y videos promocionales con ritmo, música y textos animados, listos para redes.</p>
         <ul><li>Reels y TikTok</li><li>Videos promocionales</li><li>Animación de logo</li></ul>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </article>
-      
-      <article class="svc"><span class="n">04</span>
-        <svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="10" width="52" height="40" rx="5"/><path d="M6 20h52M24 58h16M32 50v8M24 32l-6 5 6 5M40 32l6 5-6 5"/></svg>
+      <article class="svc tilt rv s-web"><span class="n">04</span>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="10" width="52" height="40" rx="5"/><path d="M6 20h52M24 58h16M32 50v8M24 32l-6 5 6 5M40 32l6 5-6 5"/></svg></div>
         <h3>Páginas web</h3>
         <p>Sitios web desde cero: rápidos, se ven bien en el celular y están hechos para recibir clientes.</p>
         <ul><li>Landing pages</li><li>Sitios para negocios</li><li>Botón de WhatsApp y formularios</li></ul>
+        <div class="code" aria-hidden="true"><i></i><i></i><i></i></div>
       </article>
-      <article class="svc"><span class="n">05</span>
-        <svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><path d="M8 50l14-16 10 8 22-24"/><path d="M42 18h12v12"/><path d="M8 58h48"/></svg>
+      <article class="svc tilt rv s-mkt"><span class="n">05</span>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="url(#fx)" stroke-width="2.5" stroke-linejoin="round"><path d="M8 50l14-16 10 8 22-24"/><path d="M42 18h12v12"/><path d="M8 58h48"/></svg></div>
         <h3>Marketing digital</h3>
         <p>Contenido para redes con una estrategia clara detrás de cada publicación.</p>
         <ul><li>Posts y carruseles</li><li>Campañas y anuncios</li><li>Packs mensuales</li></ul>
+        <svg class="deco spark" viewBox="0 0 200 80" aria-hidden="true"><path d="M0 70 L40 52 L70 60 L110 30 L140 38 L200 6"/></svg>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band" id="precios" style="padding-top:0">
+<section class="band" id="portafolio">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:20px">
+      <div>
+        <p class="eyebrow rv"><span>02</span>Portafolio</p>
+        <h2 class="split">Proyectos <span class="g">destacados</span></h2>
+        <p class="note" id="gnote"><span class="ph">Ejemplo</span> Proyectos de muestra hasta que subas los tuyos.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos" id="gtabs"></div>
+    </div>
+<p class="status" id="gstat" role="status"></p>
+    <div id="gbody"></div>
+    <div class="cta" style="margin-top:56px;justify-content:center"><a class="btn ghost mag" href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener"><span>Ver más en Behance ↗</span></a></div>
+  </div>
+</section>
+
+<section class="band" id="precios">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">Paquetes</p>
-        <h2>Precios claros, sin sorpresas</h2>
+        <p class="eyebrow rv"><span>03</span>Paquetes</p>
+        <h2 class="split">Precios claros, <span class="g">sin sorpresas</span></h2>
         <p class="note" id="pnote"><span class="ph">Ejemplo</span> Precios de muestra en pesos colombianos.</p>
       </div>
       <div class="filters" role="group" aria-label="Elegir servicio" id="ptabs"></div>
@@ -490,81 +819,77 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="band" id="portafolio" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:16px">
-      <div>
-        <p class="eyebrow">Portafolio</p>
-        <h2>Proyectos destacados</h2>
-        <p class="note" id="gnote"><span class="ph">Ejemplo</span> Proyectos de muestra hasta que subas los tuyos.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrar proyectos" id="gtabs"></div>
-    </div>
-<p class="status" id="gstat" role="status"></p>
-    <div id="gbody"></div>
-    <div class="cta" style="margin-top:48px;justify-content:center"><a class="btn ghost" href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener">Ver más en Behance ↗</a></div>
-  </div>
-</section>
-
-<section class="band" id="proceso" style="padding-top:0">
+<section class="band" id="proceso">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">Proceso</p>
-        <h2>Así trabajaremos en tu proyecto</h2>
+        <p class="eyebrow rv"><span>04</span>Proceso</p>
+        <h2 class="split">Así trabajaremos en <span class="g">tu proyecto</span></h2>
       </div>
     </div>
-    <div class="steps">
-      <div><b>Paso 1</b><h3>Contacto inicial</h3><p>Me escribes por WhatsApp y hablamos de lo que necesitas.</p></div>
-      <div><b>Paso 2</b><h3>Contexto</h3><p>Conozco tu negocio, tu público y tus metas. Te envío la cotización.</p></div>
-      <div><b>Paso 3</b><h3>Proceso creativo</h3><p>Investigación, bocetos y primeras propuestas en 48 horas.</p></div>
-      <div><b>Paso 4</b><h3>Presentación y ajustes</h3><p>Elegimos un camino y lo afinamos juntos.</p></div>
-      <div><b>Paso 5</b><h3>Entrega final</h3><p>Recibes los archivos listos para imprimir y publicar.</p></div>
-    </div>
+    <ol class="steps" id="steps">
+      <li class="rv"><b>01</b><h3>Contacto inicial</h3><p>Me escribes por WhatsApp y hablamos de lo que necesitas.</p></li>
+      <li class="rv"><b>02</b><h3>Contexto</h3><p>Conozco tu negocio, tu público y tus metas. Te envío la cotización.</p></li>
+      <li class="rv"><b>03</b><h3>Proceso creativo</h3><p>Investigación, bocetos y primeras propuestas en 48 horas.</p></li>
+      <li class="rv"><b>04</b><h3>Presentación y ajustes</h3><p>Elegimos un camino y lo afinamos juntos.</p></li>
+      <li class="rv"><b>05</b><h3>Entrega final</h3><p>Recibes los archivos listos para imprimir y publicar.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="band" id="sobre-mi" style="padding-top:0">
+<section class="band" id="sobre-mi">
   <div class="wrap about">
-    <div class="portrait">
-      <img src="ronny.jpg" alt="Ronny, fundador de Redfox" width="919" height="1000" loading="lazy">
+    <div class="portrait-w rv">
+      <div class="portrait reveal-img">
+        <img src="ronny.jpg" alt="Ronny, fundador de Redfox" width="919" height="1000" loading="lazy">
+      </div>
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#circ">FUNDADOR · REDFOX · ESTUDIO CREATIVO · COLOMBIA · </textPath></text></svg>
+      <img class="mini-fox" src="zorro.png" alt="" width="80" height="78">
     </div>
-    <div>
-      <p class="eyebrow">Sobre mí</p>
-      <h2>Hola, soy Ronny.</h2>
-      <p class="role">Fundador de Redfox</p>
-      <p class="t" id="ab1">Soy diseñador gráfico y multimedia con enfoque en marketing digital. Uno el diseño, la edición de video y el desarrollo web para crear marcas que no solo se ven bien, sino que conectan con su público y venden.</p>
-      <p class="t" id="ab2">En Redfox acompaño cada proyecto desde la idea hasta la entrega final, con comunicación directa y archivos listos para usar.</p>
-      <ul class="tools"><li>Branding</li><li>Diseño de logos</li><li>Diseño para redes</li><li>Edición de video</li><li>Páginas web</li><li>Marketing digital</li></ul>
-      <div class="cta">
-        <a class="btn ghost" href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener">Behance ↗</a>
-        <a class="btn ghost" href="https://www.instagram.com/ronnyjesus96/" target="_blank" rel="noopener">Instagram ↗</a>
+    <div class="about-copy">
+      <p class="eyebrow rv"><span>05</span>Sobre mí</p>
+      <h2 class="split">Hola, soy <span class="g">Ronny.</span></h2>
+      <p class="role rv">Fundador de Redfox</p>
+      <p class="t rv" id="ab1">Soy diseñador gráfico y multimedia con enfoque en marketing digital. Uno el diseño, la edición de video y el desarrollo web para crear marcas que no solo se ven bien, sino que conectan con su público y venden.</p>
+      <p class="t rv" id="ab2">En Redfox acompaño cada proyecto desde la idea hasta la entrega final, con comunicación directa y archivos listos para usar.</p>
+      <ul class="spec">
+        <li class="rv"><i>01</i>Branding y diseño de logos</li>
+        <li class="rv"><i>02</i>Diseño para redes</li>
+        <li class="rv"><i>03</i>Edición de video</li>
+        <li class="rv"><i>04</i>Páginas web</li>
+        <li class="rv"><i>05</i>Marketing digital</li>
+      </ul>
+      <div class="cta rv">
+        <a class="btn ghost mag" href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener"><span>Behance ↗</span></a>
+        <a class="btn ghost mag" href="https://www.instagram.com/ronnyjesus96/" target="_blank" rel="noopener"><span>Instagram ↗</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="contacto" style="padding-top:0">
+<section class="band" id="contacto">
   <div class="wrap">
-    <div class="cta-band">
-      <img src="zorro.png" alt="" width="600" height="581">
-      <div>
-        <h2>Tu próxima gran idea comienza aquí</h2>
-        <p>Cuéntame tu proyecto y te respondo en menos de 24 horas con ideas y una cotización.</p>
-        <div class="cta"><button class="btn dark" type="button" data-brief>Comencemos</button></div>
+    <div class="cta-band rv">
+      <div class="cb-glow" aria-hidden="true"></div>
+      <img class="cb-fox" src="zorro.png" alt="" width="600" height="581" loading="lazy">
+      <div class="cb-main">
+        <p class="eyebrow"><span>06</span>Contacto</p>
+        <h2 class="giant split">Tu próxima gran idea <span class="g">comienza aquí.</span></h2>
+        <p class="cb-p">Cuéntame tu proyecto y te respondo en menos de 24 horas con ideas y una cotización.</p>
+        <div class="cta"><button class="btn big mag" type="button" data-brief><span>Comencemos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
       <div class="ways">
-        <a href="https://wa.me/573113959209" target="_blank" rel="noopener">
+        <a href="https://wa.me/573113959209" target="_blank" rel="noopener" class="w-wa">
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>
-          <span><small>WhatsApp</small><b id="wadisp">+57 311 395 9209</b></span>
+          <span><small>WhatsApp</small><b id="wadisp">+57 311 395 9209</b></span><em>↗</em>
         </a>
         <a href="https://www.instagram.com/ronnyjesus96/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>
-          <span><small>Instagram</small><b>@ronnyjesus96</b></span>
+          <span><small>Instagram</small><b>@ronnyjesus96</b></span><em>↗</em>
         </a>
         <a href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M8.2 11.2c.9-.4 1.4-1.2 1.4-2.3C9.6 6.9 8.1 6 6.2 6H1v12h5.4c2 0 3.8-1 3.8-3.3 0-1.4-.7-2.5-2-2.9zM3.4 8h2.5c.9 0 1.5.4 1.5 1.3 0 1-.7 1.3-1.5 1.3H3.4zm2.7 8H3.4v-3.2h2.8c1.1 0 1.7.5 1.7 1.6 0 1.1-.8 1.6-1.8 1.6zM20.8 7.2h-5.6V6h5.6zm1.2 7.5c0-2.8-1.6-5.1-4.6-5.1-2.9 0-4.8 2.2-4.8 5 0 2.9 1.8 4.9 4.8 4.9 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.4 0-2.2-.8-2.2-2.3h6.7zm-6.7-1.1c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2z"/></svg>
-          <span><small>Behance</small><b>behance.net/ronnyjesus96</b></span>
+          <span><small>Behance</small><b>behance.net/ronnyjesus96</b></span><em>↗</em>
         </a>
       </div>
     </div>
@@ -574,13 +899,16 @@ body.lock{overflow:hidden}
 <footer>
   <div class="band">
     <div class="wrap">
-      <img src="logo-redfox.png" alt="Redfox" width="96" height="30" style="height:30px;width:auto">
-      <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#portafolio">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
-      <div class="social">
-        <a href="https://wa.me/573113959209" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
-        <a href="https://www.instagram.com/ronnyjesus96/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-        <a href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8.2 11.2c.9-.4 1.4-1.2 1.4-2.3C9.6 6.9 8.1 6 6.2 6H1v12h5.4c2 0 3.8-1 3.8-3.3 0-1.4-.7-2.5-2-2.9zM3.4 8h2.5c.9 0 1.5.4 1.5 1.3 0 1-.7 1.3-1.5 1.3H3.4zm2.7 8H3.4v-3.2h2.8c1.1 0 1.7.5 1.7 1.6 0 1.1-.8 1.6-1.8 1.6zM20.8 7.2h-5.6V6h5.6zm1.2 7.5c0-2.8-1.6-5.1-4.6-5.1-2.9 0-4.8 2.2-4.8 5 0 2.9 1.8 4.9 4.8 4.9 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.4 0-2.2-.8-2.2-2.3h6.7zm-6.7-1.1c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2z"/></svg></a>
+      <div class="f-top">
+        <img src="logo-redfox.png" alt="Redfox" width="96" height="30" style="height:30px;width:auto">
+        <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#portafolio">Proyectos</a><a href="#precios">Precios</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+        <div class="social">
+          <a href="https://wa.me/573113959209" target="_blank" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+          <a href="https://www.instagram.com/ronnyjesus96/" target="_blank" rel="noopener" aria-label="Instagram" data-tip="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.behance.net/ronnyjesus96" target="_blank" rel="noopener" aria-label="Behance" data-tip="Behance"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8.2 11.2c.9-.4 1.4-1.2 1.4-2.3C9.6 6.9 8.1 6 6.2 6H1v12h5.4c2 0 3.8-1 3.8-3.3 0-1.4-.7-2.5-2-2.9zM3.4 8h2.5c.9 0 1.5.4 1.5 1.3 0 1-.7 1.3-1.5 1.3H3.4zm2.7 8H3.4v-3.2h2.8c1.1 0 1.7.5 1.7 1.6 0 1.1-.8 1.6-1.8 1.6zM20.8 7.2h-5.6V6h5.6zm1.2 7.5c0-2.8-1.6-5.1-4.6-5.1-2.9 0-4.8 2.2-4.8 5 0 2.9 1.8 4.9 4.8 4.9 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.4 0-2.2-.8-2.2-2.3h6.7zm-6.7-1.1c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2z"/></svg></a>
+        </div>
       </div>
+      <div class="wordmark" aria-hidden="true">REDFOX</div>
       <p class="copy"><button class="footlink" type="button" id="studiolink">Redfox Studio</button> · © 2026 Redfox · Ronny, diseñador gráfico y multimedia. Todos los derechos reservados.</p>
     </div>
   </div>
@@ -905,7 +1233,7 @@ let TXT={...TXT0,...ls.get('rd-textos',{})};
 const fmtWa=n=>{const d=String(n).replace(/\D/g,'');return d.length===12&&d.startsWith('57')?`+57 ${d.slice(2,5)} ${d.slice(5,8)} ${d.slice(8)}`:'+'+d;};
 const applyTxt=()=>{
   const t={...TXT0};for(const k in TXT0)if(typeof TXT[k]==='string'&&TXT[k].trim())t[k]=TXT[k].trim();
-  $('h1t').innerHTML=`${esc(t.h1)} <span class="g">${esc(t.h1g)}</span>`;
+  $('h1t').innerHTML=`${esc(t.h1)} <span class="g">${esc(t.h1g)}</span>`;if(window.rdSplit&&document.documentElement.classList.contains('loaded')||document.documentElement.classList.contains('no-intro'))rdSplit($('h1t'));
   $('leadt').textContent=t.lead;$('ab1').textContent=t.ab1;$('ab2').textContent=t.ab2;
   const d=t.wa.replace(/\D/g,'');if(d.length>=10){WA=d;document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{const q=a.href.indexOf('?');a.href='https://wa.me/'+WA+(q>-1?a.href.slice(q):'');});$('wadisp').textContent=fmtWa(WA);}
 };
@@ -1249,6 +1577,90 @@ $('form').addEventListener('submit',e=>{
   const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;a.target='_blank';a.rel='noopener';a.textContent='Ábrelo en WhatsApp para enviarlo';
   ok.append(a,'.');a.focus();
 });
+/* ---------- movimiento (Redfox 2) ---------- */
+(()=>{
+  const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const hdr=$('top');
+  /* intro: solo la primera vez en la sesión */
+  let seen=false;try{seen=sessionStorage.getItem('rd-intro')==='1';sessionStorage.setItem('rd-intro','1');}catch(e){}
+  const intro=$('intro');let started=false;
+  const start=()=>{if(started)return;started=true;R.classList.add('loaded');setTimeout(()=>{intro.hidden=true;},1100);observeAll();};
+  if(RM||seen){R.classList.add('no-intro');intro.hidden=true;started=true;observeAll();}
+  else{const t0=performance.now();const go=()=>setTimeout(start,Math.max(0,950-(performance.now()-t0)));if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});setTimeout(start,1800);}
+  /* títulos por palabras */
+  function observeAll(){
+    document.querySelectorAll('.split').forEach(el=>{rdSplit(el);io.observe(el);});
+    document.querySelectorAll('.rv,.reveal-img').forEach(el=>io.observe(el));
+    tagDyn();
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  const stagger=(list)=>{const by=new Map();list.forEach(el=>{const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.style.setProperty('--d',Math.min(i,6)*0.08+'s');});};
+  stagger([...document.querySelectorAll('.rv')]);
+  /* galería y precios se vuelven a dibujar: marcar lo nuevo */
+  function tagDyn(){
+    const items=[...document.querySelectorAll('#gbody .work:not([data-m]),#plans .plan:not([data-m])')];
+    items.forEach(el=>{el.dataset.m='1';if(!started||RM){return;}el.classList.add('rv');io.observe(el);});
+    stagger(items.filter(el=>el.classList.contains('rv')));
+  }
+  new MutationObserver(()=>{if(started)tagDyn();}).observe($('gbody'),{childList:true});
+  new MutationObserver(()=>{if(started)tagDyn();}).observe($('plans'),{childList:true});
+  $('gtabs').addEventListener('click',()=>{if(RM)return;$('gbody').classList.add('swap');requestAnimationFrame(()=>requestAnimationFrame(()=>$('gbody').classList.remove('swap')));},true);
+  /* cabecera: fondo al bajar, se esconde al bajar rápido y vuelve al subir */
+  let lastY=scrollY,menuOpen=false;
+  const steps=$('steps'),lis=[...steps.children];
+  const onScroll=()=>{
+    const y=scrollY;hdr.classList.toggle('solid',y>24);
+    if(!menuOpen)hdr.classList.toggle('hide',y>500&&y>lastY+4);
+    if(y<lastY-4)hdr.classList.remove('hide');lastY=y;
+    const vh=innerHeight,r=steps.getBoundingClientRect();
+    const p=Math.max(0,Math.min(1,(vh*.72-r.top)/(r.height||1)));steps.style.setProperty('--prog',p.toFixed(3));
+    lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<vh*.72));
+    if(!RM)par.forEach(([el,k])=>{el.style.translate=`0 ${(y*k).toFixed(1)}px`;});
+  };
+  const par=[...document.querySelectorAll('.aura i')].map((el,i)=>[el,[.25,.12,.35][i]||.2]);
+  addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+  /* sección activa en el menú */
+  const links=[...document.querySelectorAll('.nav a[data-sec]')];
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)sio.observe(s);});
+  /* menú móvil */
+  const bg=$('burger'),menu=$('menu');
+  const setMenu=o=>{menuOpen=o;menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.classList.toggle('lock',o);hdr.classList.toggle('mopen',o);if(o)hdr.classList.remove('hide');};
+  bg.addEventListener('click',()=>setMenu(!menuOpen));
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){setMenu(false);bg.focus();}});
+  addEventListener('resize',()=>{if(innerWidth>900&&menuOpen)setMenu(false);});
+  if(RM||!FINE)return;
+  /* luz y leve inclinación en tarjetas */
+  document.addEventListener('pointermove',e=>{
+    const c=e.target.closest&&e.target.closest('.svc,.plan');if(!c)return;
+    const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+    if(c.classList.contains('svc'))c.style.transform=`perspective(900px) rotateX(${((r.height/2-y)/r.height*5).toFixed(2)}deg) rotateY(${((x-r.width/2)/r.width*6).toFixed(2)}deg) translateY(-4px)`;
+  },{passive:true});
+  document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.svc');if(c&&!c.contains(e.relatedTarget))c.style.transform='';});
+  /* botones magnéticos */
+  document.querySelectorAll('.mag').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.22).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px)`;});
+    b.addEventListener('pointerleave',()=>{b.style.transform='';});
+  });
+  /* parallax del hero con el cursor + cursor propio */
+  const deps=[...document.querySelectorAll('#inicio [data-depth]')].map(el=>[el,+el.dataset.depth]);
+  const cur=$('cur');R.classList.add('has-cur');
+  let tx=0,ty=0,cx=0,cy=0,mx=innerWidth/2,my=innerHeight/2,px=mx,py=my,moved=0;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tx=(mx/innerWidth-.5);ty=(my/innerHeight-.5);moved=performance.now();cur.classList.add('on');
+    cur.classList.toggle('hov',!!(e.target.closest&&e.target.closest('a,button,.work,label,[role=button]')));},{passive:true});
+  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+  const loop=()=>{
+    requestAnimationFrame(loop);
+    if(performance.now()-moved>1500)return;
+    const app=!$('app').hidden||!!document.querySelector('dialog[open]');cur.style.opacity=app?'0':'';
+    px+=(mx-px)*.2;py+=(my-py)*.2;cur.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;
+    if(scrollY<innerHeight){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;deps.forEach(([el,d])=>{el.style.transform=`translate(${(cx*d).toFixed(2)}px,${(cy*d).toFixed(2)}px)`;});}
+  };
+  requestAnimationFrame(loop);
+})();
+
 }
 </script>
 
