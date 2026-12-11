@@ -951,6 +951,7 @@ function rdSplit(el){
       <button type="button" data-v="sitio"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>Mi sitio</button>
     </nav>
     <div class="side-foot"><img class="av" src="ronny-avatar.webp" alt="" width="38" height="38"><div><b>Ronny</b><span id="syncst">Guardado en tu cuenta</span></div></div>
+    <button class="btn ghost sm" type="button" id="imp2" hidden>Importar copia de GitHub</button><input type="file" id="imp2f" accept="application/json,.json" hidden>
     <div class="side-tools"><button class="mini" type="button" id="bk-exp">Exportar copia</button><button class="mini" type="button" id="bk-imp">Importar copia</button><button class="mini" type="button" id="bk-key">Código de mi clave</button></div>
     <button class="btn sm" type="button" id="gd-btn">Conectar Google Drive</button><p class="gd-st" id="gd-st" role="status"></p>
     <button class="btn ghost sm" type="button" id="lockbtn">Bloquear panel</button>
@@ -1513,11 +1514,23 @@ const enableEdit=()=>{$('navpanel').hidden=false;$('fab').hidden=false;renderPla
     T.attach(db.collection(base));G.attach(db.collection(base+'/lists/goals'));K.attach(db.collection(base+'/lists/clients'));
     notesRef=db.collection(base+'/lists/notes').doc('quick');$('notes').value='';
     notesRef.onSnapshot(s=>{if(document.activeElement!==$('notes')&&s.exists){const d=s.data();$('notes').value=typeof d.tx==='string'?d.tx:'';}},()=>{});
-    $('syncst').textContent='Guardado en tu cuenta';
+    $('syncst').textContent='Guardado en tu cuenta';$('imp2').hidden=false;
   }else $('syncst').textContent='Guardado en este navegador';
   enableEdit();
 })();
 
+/* ---------- importar copia del panel de GitHub a la cuenta ---------- */
+$('imp2').addEventListener('click',()=>$('imp2f').click());
+$('imp2f').addEventListener('change',async()=>{
+  const f=$('imp2f').files[0];$('imp2f').value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||d.app!=='redfox-studio')throw new Error('no es una copia de Redfox Studio');
+    if(!T.col)throw new Error('abre tu panel desde Claude');
+    const arr=x=>Array.isArray(x)?x.filter(o=>o&&typeof o==='object'&&typeof o.id==='string'&&/^[\w-]{1,80}$/.test(o.id)):[];
+    let n=0;for(const [L,k] of [[T,'tareas'],[G,'objetivos'],[K,'clientes']])for(const it of arr(d[k])){const {id,...rest}=it;await L.col.doc(id).set(rest);n++;}
+    if(typeof d.notas==='string'&&d.notas.trim()&&notesRef){const cur=$('notes').value.trim();const tx=cur&&cur!==d.notas.trim()?cur+'\n\n'+d.notas:d.notas;await notesRef.set({tx});$('notes').value=tx;}
+    toast(n+' elementos importados a tu cuenta.');
+  }catch(err){toast('No se pudo importar: '+(err.message||'archivo inválido'));}
+});
 /* ---------- versión pública: panel con clave ---------- */
 function initStatic(){
   try{const D={"textos": {"ab1": "Soy diseñador gráfico y multimedia con enfoque en marketing digital. Uso el diseño, la edición de video y el desarrollo web para crear marcas que no solo se ven bien, sino que conectan con su público y venden.", "ab2": "En Redfox acompaño cada proyecto desde la idea hasta la entrega final, con comunicación directa y archivos listos para usar.", "h1": "Tu marca merece", "h1g": "destacar.", "lead": "En Redfox creamos logos, identidad visual, edición de video y páginas web pensados para vender en digital. Diseño con estrategia para que tu negocio se vea profesional y se recuerde.", "wa": "573113959209"}, "precios": {}},o={};for(const k in TXT0)if(D.textos&&typeof D.textos[k]==='string'&&D.textos[k].trim())o[k]=D.textos[k];TXT={...TXT0,...o};txtSaved=true;applyTxt();
@@ -1773,6 +1786,6 @@ try{(()=>{
 }
 </script>
 
-<script>(()=>{const V='d6d4eb44f0';if(!window.fetch||location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.v===V)return;let k='rd-v-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}location.reload()}).catch(()=>{})})();</script>
+<script>(()=>{const V='e95f617fae';if(!window.fetch||location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.v===V)return;let k='rd-v-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}location.reload()}).catch(()=>{})})();</script>
 </body>
 </html>
