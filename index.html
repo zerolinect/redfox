@@ -1518,6 +1518,8 @@ const enableEdit=()=>{$('navpanel').hidden=false;$('fab').hidden=false;renderPla
 
 /* ---------- versión pública: panel con clave ---------- */
 function initStatic(){
+  try{const D={"textos": {"ab1": "Soy diseñador gráfico y multimedia con enfoque en marketing digital. Uso el diseño, la edición de video y el desarrollo web para crear marcas que no solo se ven bien, sino que conectan con su público y venden.", "ab2": "En Redfox acompaño cada proyecto desde la idea hasta la entrega final, con comunicación directa y archivos listos para usar.", "h1": "Tu marca merece", "h1g": "destacar.", "lead": "En Redfox creamos logos, identidad visual, edición de video y páginas web pensados para vender en digital. Diseño con estrategia para que tu negocio se vea profesional y se recuerde.", "wa": "573113959209"}, "precios": {}},o={};for(const k in TXT0)if(D.textos&&typeof D.textos[k]==='string'&&D.textos[k].trim())o[k]=D.textos[k];TXT={...TXT0,...o};txtSaved=true;applyTxt();
+    const po={};if(D.precios)for(const id in D.precios)if(PLANS.some(p=>p.id===id))po[id]=clean(D.precios[id]);pOver=po;renderPlans();}catch(e){}
   try{const g=[{"id": "zeroline", "t": "Zero Line", "cat": "web", "y": "2026", "type": "link", "link": "https://zerolinect.github.io/zeroline/", "asset": "", "ct": 1796964000000, "_cover": "proyectos/zeroline.webp"}].filter(w=>w.type==='link'&&linkInfo(w.link));if(g.length){gItems=g;renderGal();}}catch(e){}
   const sb=document.querySelector('#snav [data-v=sitio]');if(sb)sb.hidden=true;
   if(view==='sitio')view='hoy';
@@ -1708,6 +1710,6 @@ try{(()=>{
 }
 </script>
 
-<script>(()=>{const V='a0ec0b9979';if(!window.fetch||location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.v===V)return;let k='rd-v-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}location.reload()}).catch(()=>{})})();</script>
+<script>(()=>{const V='a609e84251';if(!window.fetch||location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.v===V)return;let k='rd-v-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}location.reload()}).catch(()=>{})})();</script>
 </body>
 </html>
