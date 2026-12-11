@@ -457,7 +457,8 @@ header.hide{transform:translateY(-100%)}
 .hero h1{font-size:clamp(46px,6.3vw,100px);line-height:.95;letter-spacing:-.05em;margin-bottom:30px}
 .hero .lead{font-size:clamp(17px,1.4vw,19px);margin-bottom:40px;max-width:46ch;color:#a9a9b0}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.split .w>span{display:inline-block;transition:transform 1s var(--ease)}
+.js .split:not(.in) .w>span{transform:translateY(105%)}
 .split.in .w>span{transform:none}
 .stage{position:relative;aspect-ratio:4/5;border-radius:32px;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 40%,rgba(255,90,0,.16),transparent 70%),linear-gradient(180deg,#141416,#0b0b0c);border:1px solid var(--line2);box-shadow:0 40px 120px -40px rgba(255,60,0,.35),inset 0 1px 0 #ffffff10}
 .stage::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,#ff7a00 75%,#e01e1e 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
@@ -1608,7 +1609,7 @@ try{(()=>{
   let seen=false;try{seen=sessionStorage.getItem('rd-intro')==='1';sessionStorage.setItem('rd-intro','1');}catch(e){}
   const intro=$('intro');let started=false;
   const start=()=>{if(started)return;started=true;R.classList.add('loaded');setTimeout(()=>{intro.hidden=true;},1100);observeAll();};
-  if(RM||seen){R.classList.add('no-intro');intro.hidden=true;started=true;observeAll();}
+  if(RM||seen){R.classList.add('no-intro');intro.hidden=true;started=true;setTimeout(observeAll,0);}
   else{const t0=performance.now();const go=()=>setTimeout(start,Math.max(0,950-(performance.now()-t0)));if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});setTimeout(start,1800);}
   /* títulos por palabras */
   function observeAll(){
