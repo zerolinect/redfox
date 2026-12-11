@@ -658,6 +658,20 @@ footer nav a{position:relative}
  .ticker{padding:16px 0}.hero h1{font-size:clamp(40px,11.5vw,56px)}
  .scrollcue{display:none}.cta .btn.big{width:100%}
 }
+@media (hover:none){
+.svc.lit{border-color:#ffffff1a;box-shadow:0 30px 80px -30px rgba(255,70,0,.35);--mx:50%;--my:0%}
+.svc.lit::after{opacity:1}.svc.lit .n{-webkit-text-stroke-color:#ff6a0080}.svc.lit .ico{transform:translateY(-4px) rotate(-6deg)}
+.svc.lit .deco{transform:rotate(45deg) scale(1.08);opacity:.35}.svc.lit .swatch i{margin-left:4px}.svc.lit .wave i{animation-play-state:running}
+.svc.lit .code i:nth-child(1){width:96px;background:#ff6a0080}.svc.lit .code i:nth-child(2){width:72px}.svc.lit .code i:nth-child(3){width:30px;background:#e01e1e90}
+.plan.lit:not(.pform){border-color:#ffffff1c;box-shadow:0 30px 80px -34px rgba(255,70,0,.4);--mx:50%;--my:0%}
+.spec li.lit{border-color:#ff6a0060;background:#ff6a000a}
+.steps li.lit{border-color:#ff6a0060}
+.svc:active,.plan:active,.work:active .art,.spec li:active{transform:scale(.985)}
+.btn:active{transform:scale(.96)}
+.work .art img,.work .art svg{transition:transform 1.2s var(--ease)}
+.work.in .art img,.work.in .art>svg,.work.in .lnk svg{animation:kb 9s ease-in-out infinite alternate}
+}
+@keyframes kb{to{transform:scale(1.06)}}
 @media(max-width:400px){.nav-r [data-brief]{display:none}}
 @media(max-width:640px){#servicios h2,#portafolio h2,#precios h2,#proceso h2,#sobre-mi h2{font-size:clamp(30px,8.8vw,42px)}.giant{font-size:clamp(34px,9.6vw,46px)!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv,.js .work.rv .art,.split .w>span{opacity:1!important;transform:none!important;clip-path:none!important}.intro,.cur{display:none!important}}
@@ -1639,6 +1653,17 @@ try{(()=>{
   menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){setMenu(false);bg.focus();}});
   addEventListener('resize',()=>{if(innerWidth>900&&menuOpen)setMenu(false);});
+  /* celular: los efectos de hover se encienden solos cuando la tarjeta queda al centro de la pantalla */
+  if(!RM&&!FINE){
+    const lio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px',threshold:0});
+    const hio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.intersectionRatio>.75)),{root:$('rail'),threshold:[0,.75,1]});
+    const watch=()=>{document.querySelectorAll('.plan:not([data-l]),.steps li:not([data-l]),.spec li:not([data-l])').forEach(el=>{el.dataset.l='1';lio.observe(el);});};
+    const rl=$('rail');const railMode=()=>getComputedStyle(rl).overflowX==='auto';
+    document.querySelectorAll('.svc').forEach(el=>{(railMode()?hio:lio).observe(el);});
+    watch();new MutationObserver(watch).observe($('plans'),{childList:true});
+    const fox=document.querySelector('.fox');
+    addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)fox.style.transform=`translateY(${(y*-.12).toFixed(1)}px) rotate(${(y*.01).toFixed(2)}deg)`;},{passive:true});
+  }
   if(RM||!FINE)return;
   /* luz y leve inclinación en tarjetas */
   document.addEventListener('pointermove',e=>{
