@@ -221,6 +221,7 @@ footer nav a:hover{color:var(--ink)}
 .footlink{background:none;border:0;color:var(--soft);font:500 13px Inter,sans-serif;cursor:pointer;padding:8px 0;opacity:.95}
 .footlink:hover{opacity:1;color:var(--ink)}
 .side-tools{display:flex;flex-wrap:wrap;gap:6px}
+.gd-st{font-size:12px;color:var(--soft);margin:-8px 4px 0;line-height:1.35}
 /* ===== Redfox Studio (panel privado) ===== */
 .app{position:fixed;inset:0;z-index:45;display:grid;grid-template-columns:244px minmax(0,1fr);background:#0b0b0c;padding-top:env(safe-area-inset-top,0px)}
 .app[hidden]{display:none}
@@ -951,6 +952,7 @@ function rdSplit(el){
     </nav>
     <div class="side-foot"><img class="av" src="ronny-avatar.webp" alt="" width="38" height="38"><div><b>Ronny</b><span id="syncst">Guardado en tu cuenta</span></div></div>
     <div class="side-tools"><button class="mini" type="button" id="bk-exp">Exportar copia</button><button class="mini" type="button" id="bk-imp">Importar copia</button><button class="mini" type="button" id="bk-key">Código de mi clave</button></div>
+    <button class="btn sm" type="button" id="gd-btn">Conectar Google Drive</button><p class="gd-st" id="gd-st" role="status"></p>
     <button class="btn ghost sm" type="button" id="lockbtn">Bloquear panel</button>
     <button class="btn ghost sm" type="button" id="appclose">Ver mi sitio</button>
   </aside>
@@ -1550,17 +1552,17 @@ function initStatic(){
     if(!st){
       if(pw!==$('lk-p2').value){$('lk-e').textContent='Las dos claves no coinciden.';return;}
       const salt=crypto.getRandomValues(new Uint8Array(16)),it=210000;
-      ls.set(LK,{s:b64(salt),h:await derive(pw,salt,it),i:it});$('lock').close();enter();return;
+      ls.set(LK,{s:b64(salt),h:await derive(pw,salt,it),i:it});if(window.rdSetDK)await rdSetDK(pw);$('lock').close();enter();return;
     }
     if(Date.now()<waitUntil){$('lk-e').textContent='Demasiados intentos. Espera unos segundos.';return;}
     $('lk-b').disabled=true;
     const ok=(await derive(pw,unb64(st.s),st.i))===st.h;
     $('lk-b').disabled=false;
-    if(ok){tries=0;$('lock').close();enter();}
+    if(ok){tries=0;if(window.rdSetDK)await rdSetDK(pw);$('lock').close();enter();}
     else{tries++;if(tries>=5){waitUntil=Date.now()+30000;tries=0;}$('lk-e').textContent='Clave incorrecta.';$('lk-p').select();}
   });
   $('lk-x').addEventListener('click',()=>$('lock').close());
-  $('lk-r').addEventListener('click',e=>twoStep(e.currentTarget,'Toca otra vez: se borran la clave y los datos del panel en este navegador',()=>{['rd-lock','rd-tareas','rd-objetivos','rd-clientes','rd-notas'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});location.reload();}));
+  $('lk-r').addEventListener('click',e=>twoStep(e.currentTarget,'Toca otra vez: se borran la clave y los datos del panel en este navegador',()=>{['rd-lock','rd-tareas','rd-objetivos','rd-clientes','rd-notas','rd-dk','rd-gd','rd-sync-ts'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});location.reload();}));
   $('studiolink').addEventListener('click',askLock);
   document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',e=>{if(!S.app){e.stopImmediatePropagation();closeApp();askLock();}},true));
   $('lockbtn').addEventListener('click',lockNow);
@@ -1587,6 +1589,67 @@ function initStatic(){
       if(!S.app&&stored()){askLock();$('lk-sub').textContent='Copia importada. Ahora escribe tu clave de siempre para entrar.';}
     }catch(err){toast('No se pudo importar: '+(err.message||'archivo inválido'));}
   });
+  /* ---------- sincronización con Google Drive (carpeta oculta, cifrada con la clave) ---------- */
+  const GID=null;
+  const SK=['rd-tareas','rd-objetivos','rd-clientes','rd-notas'];
+  const gst=t=>{$('gd-st').textContent=t;};
+  const gb=$('gd-btn');
+  if(!GID){gb.hidden=true;$('gd-st').hidden=true;}
+  else{
+    let tok=null,tokExp=0,fileId=null,pushT=null,busy=false,tc=null;
+    try{const t=JSON.parse(sessionStorage.getItem('rd-gtok')||'null');if(t&&t.e>Date.now()){tok=t.t;tokExp=t.e;}}catch(e){}
+    const connected=()=>{try{return localStorage.getItem('rd-gd')==='1'}catch(e){return false}};
+    const localTs=()=>+(localStorage.getItem('rd-sync-ts')||0);
+    const dkGet=async()=>{const r=ls.get('rd-dk',null);if(!r)return null;return crypto.subtle.importKey('raw',unb64(r),'AES-GCM',false,['encrypt','decrypt']);};
+    window.rdSetDK=async pw=>{const st=stored();if(!st)return;const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('rfx-drive:'+st.s),iterations:210000},k,256);ls.set('rd-dk',b64(bits));};
+    const origSet=ls.set.bind(ls);let applying=false;
+    ls.set=(k,v)=>{origSet(k,v);if(!applying&&SK.includes(k)){try{localStorage.setItem('rd-sync-ts',String(Date.now()))}catch(e){}schedulePush();}};
+    const api=async(url,opt={})=>{if(!tok||Date.now()>tokExp)throw new Error('token');const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+tok}});if(r.status===401){tok=null;throw new Error('token');}if(!r.ok)throw new Error('drive '+r.status);return r;};
+    const findFile=async()=>{if(fileId)return fileId;const r=await api("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime)&q="+encodeURIComponent("name='redfox-studio.json'"));const d=await r.json();fileId=d.files&&d.files[0]?d.files[0].id:null;return fileId;};
+    const snapshot=()=>({app:'redfox-studio',v:1,ts:localTs(),tareas:T.items,objetivos:G.items,clientes:K.items,notas:$('notes').value});
+    const push=async()=>{
+      const key=await dkGet();if(!key){gst('Escribe tu clave una vez para activar la sincronización');return;}
+      const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(snapshot())));
+      const body=JSON.stringify({v:1,iv:b64(iv),ct:b64(ct)});const id=await findFile();
+      const meta=id?{}:{name:'redfox-studio.json',parents:['appDataFolder']};const bd='rfx'+Math.random().toString(36).slice(2);
+      const multipart=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`;
+      const r=await api(id?`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=multipart`:'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:multipart});
+      const d=await r.json();if(d.id)fileId=d.id;
+    };
+    const pull=async()=>{
+      const key=await dkGet();if(!key){gst('Escribe tu clave una vez para activar la sincronización');return;}
+      const id=await findFile();if(!id){await push();return 'subido';}
+      const raw=await (await api(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).json();
+      let d;try{d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(raw.iv)},key,unb64(raw.ct))));}catch(e){gst('Tu copia en Drive usa otra clave');throw new Error('clave');}
+      if((d.ts||0)>localTs()){
+        const arr=x=>Array.isArray(x)?x.filter(o=>o&&typeof o==='object'&&typeof o.id==='string'):[];
+        applying=true;try{T.items=arr(d.tareas);G.items=arr(d.objetivos);K.items=arr(d.clientes);ls.set('rd-tareas',T.items);ls.set('rd-objetivos',G.items);ls.set('rd-clientes',K.items);
+          if(typeof d.notas==='string'){ls.set('rd-notas',d.notas);$('notes').value=d.notas;}localStorage.setItem('rd-sync-ts',String(d.ts));}finally{applying=false;}
+        refreshApp();return 'bajado';
+      }
+      if(localTs()>(d.ts||0)){await push();return 'subido';}
+      return 'igual';
+    };
+    const hhmm=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
+    const sync=async why=>{if(busy||!tok)return;busy=true;gst('Sincronizando…');try{await pull();gst('Sincronizado con Google Drive · '+hhmm());}catch(e){if(e.message==='token'){gst('Toca "Conectar Google Drive" para seguir sincronizando');gb.hidden=false;}else if(e.message!=='clave')gst('No se pudo sincronizar. Revisa tu conexión.');}finally{busy=false;}};
+    function schedulePush(){if(!tok)return;clearTimeout(pushT);gst('Cambios sin subir…');pushT=setTimeout(async()=>{if(busy){schedulePush();return;}busy=true;try{await push();gst('Sincronizado con Google Drive · '+hhmm());}catch(e){gst(e.message==='token'?'Toca "Conectar Google Drive" para subir tus cambios':'No se pudo subir. Se reintentará.');if(e.message!=='token')setTimeout(schedulePush,15000);else gb.hidden=false;}finally{busy=false;}},1500);}
+    const loadGis=()=>new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>rej(new Error('gis'));document.head.append(s);});
+    const connect=async()=>{
+      try{await loadGis();}catch(e){gst('No se pudo cargar Google. Revisa tu conexión.');return;}
+      if(!tc)tc=google.accounts.oauth2.initTokenClient({client_id:GID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:r=>{
+        if(r.error){gst('No se conectó: '+r.error);return;}
+        tok=r.access_token;tokExp=Date.now()+((+r.expires_in||3600)-60)*1000;try{sessionStorage.setItem('rd-gtok',JSON.stringify({t:tok,e:tokExp}))}catch(e){}try{localStorage.setItem('rd-gd','1')}catch(e){}
+        gb.textContent='Google Drive conectado';gb.disabled=true;setTimeout(()=>{gb.disabled=false;gb.textContent='Sincronizar ahora';},1500);sync('connect');}});
+      tc.requestAccessToken({prompt:connected()?'':'consent'});
+    };
+    gb.addEventListener('click',()=>{if(tok&&Date.now()<tokExp)sync('manual');else connect();});
+    gb.textContent=tok?'Sincronizar ahora':connected()?'Reconectar Google Drive':'Conectar Google Drive';
+    if(tok&&unlocked())setTimeout(()=>sync('start'),500);
+    gst(connected()?'Toca para sincronizar con Google Drive':'Tus tareas solo están en este dispositivo');
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.app&&tok&&Date.now()<tokExp)sync('focus');});
+    setInterval(()=>{if(S.app&&tok&&Date.now()<tokExp&&document.visibilityState==='visible')sync('timer');},60000);
+  }
   if(unlocked()){S.app=true;$('fab').hidden=false;$('syncst').textContent='Guardado en este navegador';refreshApp();}
   if(location.hash==='#studio')askLock();
   addEventListener('hashchange',()=>{if(location.hash==='#studio')askLock();});
@@ -1710,6 +1773,6 @@ try{(()=>{
 }
 </script>
 
-<script>(()=>{const V='a609e84251';if(!window.fetch||location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.v===V)return;let k='rd-v-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}location.reload()}).catch(()=>{})})();</script>
+<script>(()=>{const V='d6d4eb44f0';if(!window.fetch||location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.v===V)return;let k='rd-v-'+d.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}location.reload()}).catch(()=>{})})();</script>
 </body>
 </html>
