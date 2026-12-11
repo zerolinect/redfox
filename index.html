@@ -396,7 +396,8 @@ body{background:var(--bg)}
 .band{padding-block:clamp(64px,7vw,112px)}
 .grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* intro */
-.intro{position:fixed;inset:0;z-index:90;background:#050506;display:grid;place-items:center;transition:transform .9s var(--ease2) .1s}
+.intro{position:fixed;inset:0;z-index:90;background:#050506;display:grid;place-items:center;transition:transform .9s var(--ease2) .1s;animation:introOut .01s linear 3.2s forwards}
+@keyframes introOut{to{visibility:hidden;opacity:0;pointer-events:none}}
 .intro-in{display:grid;justify-items:center;gap:22px;transition:opacity .4s}
 .intro img{width:84px;filter:drop-shadow(0 10px 30px rgba(255,60,0,.5));animation:ipop .7s var(--ease) both}
 .intro-bar{width:140px;height:2px;background:#ffffff14;border-radius:2px;overflow:hidden}
@@ -669,6 +670,7 @@ header.mopen{backdrop-filter:none!important;transform:none!important;background:
 <body>
 <script>
 document.documentElement.classList.add('js');
+setTimeout(()=>{if(!window.rdOK){const R=document.documentElement;R.classList.remove('js');R.classList.add('loaded','no-intro');const i=document.getElementById('intro');if(i)i.hidden=true;}},3500);
 function rdSplit(el){
   if(!el||el.querySelector('.w'))return;
   const walk=(node,inG)=>{
@@ -1584,7 +1586,8 @@ $('form').addEventListener('submit',e=>{
   ok.append(a,'.');a.focus();
 });
 /* ---------- movimiento (Redfox 2) ---------- */
-(()=>{
+try{(()=>{
+  window.rdOK=true;
   const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const hdr=$('top');
   /* intro: solo la primera vez en la sesión */
@@ -1665,7 +1668,7 @@ $('form').addEventListener('submit',e=>{
     if(scrollY<innerHeight){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;deps.forEach(([el,d])=>{el.style.transform=`translate(${(cx*d).toFixed(2)}px,${(cy*d).toFixed(2)}px)`;});}
   };
   requestAnimationFrame(loop);
-})();
+})();}catch(e){window.rdOK=false;const R=document.documentElement;R.classList.remove('js');R.classList.add('loaded','no-intro');const i=document.getElementById('intro');if(i)i.hidden=true;console.error(e);}
 
 }
 </script>
